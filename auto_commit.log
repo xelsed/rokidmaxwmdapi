@@ -22,3 +22,9 @@
 [main 75ed241] Auto-update: Rokid hardware exploration - 2025-07-12 23:15:46
  1 file changed, 1 insertion(+)
 [2025-07-12 23:15:46] Changes committed
+[2025-07-12 23:38:00] Vendor protocol discovered:
+- Commands 0x01/0x02 return 64-byte sensor packets
+- Header format: 0x4000 0xffbf + sensor data
+- Android blocks HID interface but vendor commands accessible
+- Created USB Host API solution for non-root access
+- Ready for production app development
