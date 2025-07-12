@@ -38,7 +38,12 @@
       "Bash(termux-usb:*)",
       "Bash(chmod:*)",
       "Bash(./rokid_adb_telemetry.sh:*)",
-      "Bash(./rokid_network_scan.sh:*)"
+      "Bash(./rokid_network_scan.sh:*)",
+      "Bash(./rokid_usb_wrapper.sh:*)",
+      "Bash(amixer:*)",
+      "Bash($CC:*)",
+      "Bash(./rokid_sensor_probe)",
+      "Bash(./test_usb_permission.sh:*)"
     ],
     "deny": []
   }

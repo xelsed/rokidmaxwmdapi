@@ -1,0 +1,2 @@
+No USB file descriptor provided
+Use: termux-usb -E -e './rokid_telemetry_env' /dev/bus/usb/002/002

@@ -1,0 +1,2 @@
+Usage: /data/data/com.termux/files/home/test1/rokid_telemetry_nonroot <usb_device_path>
+Get path from: termux-usb -l

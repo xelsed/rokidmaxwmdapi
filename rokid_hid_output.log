@@ -1,0 +1,17 @@
+total 0
+drwxr-xr-x 5 root root    0 Jul 12 22:03 .
+drwxr-xr-x 4 root root    0 Jul 12 22:03 ..
+drwxr-xr-x 3 root root    0 Jul 12 22:03 f_audio_source
+drwxr-xr-x 3 root root    0 Jul 12 22:03 f_midi
+drwxr-xr-x 2 root root    0 Jul 12 22:03 power
+-r--r--r-- 1 root root 4096 Jul 12 22:03 state
+lrwxrwxrwx 1 root root    0 Jul 12 22:03 subsystem -> ../../../../class/android_usb
+-rw-r--r-- 1 root root 4096 Jul 12 22:03 uevent
+=== Rokid HID Protocol Probe ===
+
+Checking kernel HID devices:
+
+Probing /dev/hidraw0:
+  Cannot open: Permission denied
+
+Checking for Android-specific interfaces:

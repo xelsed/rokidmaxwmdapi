@@ -1,0 +1,3 @@
+Failed to open USB device: Permission denied
+=== Rokid Max2 Telemetry (Non-Root) ===
+Opening USB device: /dev/bus/usb/002/004

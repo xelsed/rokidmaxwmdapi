@@ -1,0 +1,8 @@
+=== Rokid Protocol Discovery ===
+
+Trying device: /dev/hidraw0
+  Failed to open: Permission denied
+
+Checking /dev for rokid devices:
+
+Checking for USB serial devices:
