@@ -45,7 +45,8 @@
       "Bash(./rokid_sensor_probe)",
       "Bash(./test_usb_permission.sh:*)",
       "Bash(grep:*)",
-      "Bash(./safe_command_tester:*)"
+      "Bash(./safe_command_tester:*)",
+      "Bash(touch:*)"
     ],
     "deny": []
   }
