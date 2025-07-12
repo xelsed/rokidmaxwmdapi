@@ -18,7 +18,11 @@
       "Bash(logcat:*)",
       "Bash(unzip:*)",
       "Bash(./sensor_test)",
-      "Bash(timeout:*)"
+      "Bash(timeout:*)",
+      "Bash(wm:*)",
+      "Bash(am start:*)",
+      "Bash(pm dump:*)",
+      "Bash(monkey:*)"
     ],
     "deny": []
   }
