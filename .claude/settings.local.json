@@ -33,7 +33,10 @@
       "Bash(./find_rokid_hardware)",
       "Bash(./usb_probe)",
       "Bash(ip link:*)",
-      "Bash(./rokid_hid_probe)"
+      "Bash(./rokid_hid_probe)",
+      "Bash(./rokid_usb_deep_analysis:*)",
+      "Bash(termux-usb:*)",
+      "Bash(chmod:*)"
     ],
     "deny": []
   }
