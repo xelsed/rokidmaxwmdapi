@@ -1,0 +1,15 @@
+USB Crash Log - Rokid Max2 Exploration
+
+Crash #1: Command 0x03 causes disconnect
+Crash #2: Scanning all commands 0x00-0xFF
+Crash #3: Accessing interface 3
+
+Safe operations:
+- Commands: 0x00, 0x01, 0x02, 0x04, 0x05, 0x10, 0x20, 0x80, 0x81, 0xF0
+- Interfaces: 0, 1, 2 (NOT 3)
+- SET commands accepted but don't crash
+
+Current state:
+- IMU returns all zeros
+- Device accepts configuration but doesn't activate
+- Likely needs Station 2 authentication
