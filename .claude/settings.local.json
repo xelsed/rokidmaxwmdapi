@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pkg update:*)",
+      "Bash(pkg upgrade:*)",
+      "Bash(pkg install:*)",
+      "Bash(pkg search:*)",
+      "Bash(lscpu:*)",
+      "Bash(getprop)",
+      "Bash(ls:*)",
+      "Bash(pkg list-installed:*)",
+      "Bash(find:*)",
+      "Bash(cat:*)",
+      "Bash(clang:*)",
+      "Bash(clang++:*)",
+      "Bash(dpkg:*)",
+      "Bash(pm list:*)",
+      "Bash(logcat:*)",
+      "Bash(unzip:*)",
+      "Bash(./sensor_test)",
+      "Bash(timeout:*)"
+    ],
+    "deny": []
+  }
+}
