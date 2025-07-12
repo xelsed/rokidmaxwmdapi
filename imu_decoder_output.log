@@ -1,0 +1,51 @@
+=== Rokid Max2 IMU Data Decoder ===
+ICM-42688 + AKM Magnetometer Analysis
+
+=== Sample Data Analysis ===
+
+=== IMU Packet Decode ===
+Timestamp: 1000000 μs (1.000 s)
+Sequence: 66
+Status: 0x01
+
+Accelerometer:
+  Raw: X=  4096 Y=  2048 Z= 16384
+  G:   X=  0.500 Y=  0.250 Z=  2.000
+  Magnitude: 2.077 g
+
+Gyroscope:
+  Raw: X=  1024 Y=   512 Z=   256
+  °/s: X=   31.2 Y=   15.6 Z=    7.8
+  Magnitude: 35.8 °/s
+
+Magnetometer:
+  Raw: X=  8192 Y=  4096 Z=  2048
+  μT:  X= 1225.0 Y=  612.5 Z=  306.2
+  Magnitude: 1403.4 μT
+
+Temperature: 25.00°C
+
+Orientation (estimated):
+  Pitch: -13.9°
+  Roll:  7.1°
+  Yaw:   26.6° (magnetic)
+
+CRC16: 0x0000 (calculated: 0x9B5D) INVALID
+
+=== Testing Different Scaling Factors ===
+
+Accel value 16384 with different scales:
+  ±2g:  1.000 g
+  ±4g:  2.000 g
+  ±8g:  4.000 g
+  ±16g: 8.000 g
+
+Gyro value 16384 with different scales:
+  ±250°/s:  125.0 °/s
+  ±500°/s:  250.0 °/s
+  ±1000°/s: 500.0 °/s
+  ±2000°/s: 1000.0 °/s
+
+
+=== Attempting to Read Live IMU Data ===
+No IIO devices found - need USB access for IMU data
