@@ -22,7 +22,18 @@
       "Bash(wm:*)",
       "Bash(am start:*)",
       "Bash(pm dump:*)",
-      "Bash(monkey:*)"
+      "Bash(monkey:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(./rokid_telemetry:*)",
+      "Bash(gcc:*)",
+      "Bash(./discover_sensors)",
+      "Bash(dmesg:*)",
+      "Bash(./find_rokid_hardware)",
+      "Bash(./usb_probe)",
+      "Bash(ip link:*)",
+      "Bash(./rokid_hid_probe)"
     ],
     "deny": []
   }

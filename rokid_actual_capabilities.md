@@ -1,5 +1,29 @@
 # Rokid Glasses - Actual Technical Capabilities Based on System Analysis
 
+## UPDATE: Direct USB Hardware Analysis (2024-07-12)
+
+### Confirmed USB Interfaces
+- **Vendor ID**: 0x04D2 (Rokid Corporation Ltd.)
+- **Product ID**: 0x2002 (Rokid Max2)
+- **Serial**: 1701082448002245
+
+**4 USB Interfaces Found:**
+1. **Interface 0**: Audio Output (USB Audio Class) - ACCESSIBLE
+2. **Interface 1**: Audio Input (USB Audio Class) - ACCESSIBLE  
+3. **Interface 2**: HID (Human Interface Device) - BLOCKED on Android
+4. **Interface 3**: Vendor-Specific (0xFF) - BLOCKED on Android
+
+### What Actually Works on Android
+- ✅ Display output (3840×1200 via DisplayPort Alt Mode)
+- ✅ Basic audio output (speakers)
+- ✅ Basic audio input (microphones)
+- ❌ IMU sensors (blocked - need root/USB Host API)
+- ❌ Magnetometer (blocked - need root/USB Host API)
+- ❌ Display control (brightness, IPD, etc.)
+- ❌ AR mode switching
+- ❌ Button input
+- ❌ Any advanced features
+
 ## Real Hardware Evidence (Not Marketing Claims)
 
 ### Display System

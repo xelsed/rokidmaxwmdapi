@@ -142,20 +142,33 @@ xrGetCameraPhysicsPose() // Camera intrinsics
 
 ## 4. Communication Protocols
 
-### 4.1 USB Communication
-- **Video Stream**: DisplayPort 1.4 alternate mode
-  - 3840×1080@120Hz
-  - 10-bit color depth
-  - HDR10 support
+### 4.1 USB Communication (VERIFIED)
+- **Device Identification**:
+  - Vendor ID: 0x04D2 (Rokid Corporation Ltd.)
+  - Product ID: 0x2002 (Rokid Max2)
+  - 4 USB interfaces exposed
 
-- **Control Channel**: USB HID
-  - Sensor data packets (100Hz)
+- **Interface 0 & 1**: USB Audio Class
+  - Standard audio drivers (snd-usb-audio)
+  - 24-bit/48kHz stereo output (speakers)
+  - 16-bit/16kHz mono input (microphones)
+
+- **Interface 2**: HID Class (0x03)
+  - Contains sensor data stream
   - Button events
-  - Configuration commands
+  - NOT exposed as /dev/hidraw on Android
+  - Requires root or USB Host API access
 
-- **Audio Stream**: USB Audio Class 2.0
-  - 24-bit/48kHz stereo output
-  - 16-bit/16kHz mono input
+- **Interface 3**: Vendor-Specific (0xFF)
+  - Custom Rokid protocol
+  - Display control commands
+  - Configuration and power management
+  - Also requires privileged access
+
+- **Video Stream**: DisplayPort 1.4 alternate mode
+  - 3840×1200 actual resolution (verified via EDID)
+  - Works on any device with DP Alt Mode
+  - No special drivers needed for display
 
 ### 4.2 Data Packet Format
 

@@ -273,18 +273,36 @@ struct DisplayControl {
 - No seated AR optimization
 - No 3DOF to 6DOF transition handling
 
+## UPDATE: Access Limitations Discovered
+
+### Android Permission Barriers
+After direct USB analysis, we found that Android blocks access to key interfaces:
+- **Interface 2 (HID)**: Contains sensors but claimed by `usbfs`, no `/dev/hidraw` created
+- **Interface 3 (Vendor)**: Contains control protocol but requires privileged access
+
+**This means without root or custom app with USB Host API:**
+- ❌ Cannot read IMU sensors
+- ❌ Cannot read magnetometer  
+- ❌ Cannot control display settings
+- ❌ Cannot access button inputs
+- ❌ Cannot enable AR modes
+
+### Implementation Requirements
+To access full capabilities on Android:
+1. **Root access** to bypass USB restrictions, OR
+2. **Android app** using USB Host API with user permission, OR
+3. **Custom kernel module** to expose interfaces properly
+
 ## Conclusion
 
-The current implementation covers only ~5% of the Rokid AR glasses' capabilities. The glasses are TRUE AR DEVICES with see-through displays, not just virtual monitors. The primary focus should be on:
+The current implementation covers only ~5% of the Rokid AR glasses' capabilities. The glasses are TRUE AR DEVICES with see-through displays, not just virtual monitors. 
 
-1. **OpenXR Integration** - Connect to existing runtime
-2. **AR Overlay Rendering** - Use see-through capability
-3. **Spatial Anchors** - For stable AR content
-4. **XR Service Connection** - Access system AR features
+**Major barrier**: Android's USB security model prevents accessing the sensor and control interfaces without elevated privileges.
 
 Priority order for implementation:
-1. USB protocol with proper packet structures
-2. Display control (brightness, mode, IPD)
+1. Develop Android app with USB Host API for basic access
+2. Create root-required app for full functionality
+3. Document protocol for community driver development
 3. High-performance sensor sampling
 4. Audio system
 5. Advanced AR features
