@@ -34,3 +34,4 @@ TESTING: Command 0x20 (configuration range?)
 TESTING: Command 0xF0 (factory/debug range?)
 COMPILING: test_set_command.c
 RUNNING: test_set_command on device 011
+TESTING: Display control patterns on device 011
