@@ -1,0 +1,20 @@
+CRASH RECOVERY LOG
+==================
+
+Crash #1: 2025-07-13 01:15 - During initial USB vendor command enumeration
+- Last command: Running complete_vendor_scanner on all 256 commands
+- Issue: Wrong interface targeting (used Interface 3 instead of 0/1/2)
+- Recovery: Created corrected_vendor_scanner
+
+Crash #2: 2025-07-13 01:51 - During corrected scanner execution  
+- Last command: termux-usb -r -E -e './corrected_vendor_scanner' /dev/bus/usb/002/002
+- Issue: Device disconnected/reconnected during scan
+- Recovery: Device moved to /dev/bus/usb/002/003, then 004, then 005
+
+Crash #3: 2025-07-13 01:52 - After interface discovery
+- Last command: About to run focused_command_scanner.c
+- Discovery made: Commands work on interfaces 0,1,2 but NOT interface 3
+- Status: Ready to run complete enumeration on working interfaces
+
+Current Status: Need to find current device path and run focused scannerCURRENT DEVICE: /dev/bus/usb/002/006
+EXECUTING: termux-usb -r -E -e './focused_command_scanner' /dev/bus/usb/002/006

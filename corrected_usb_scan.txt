@@ -1,0 +1,17 @@
+=== Corrected USB Vendor Command Scan ===
+Device: Rokid Max2 (0x04D2:0x2002)
+Started: Sun Jul 13 00:51:50 2025
+
+Interface 0, Command 0x01: SUCCESS (64 bytes) - 00 40 bf 00 00 00 00 00 00 00 00 00 00 00 00 00 
+Interface 0, Command 0x02: SUCCESS (64 bytes) - 00 40 bf 00 00 00 00 00 00 00 00 00 00 00 00 00 
+Interface 0, Command 0x00: SUCCESS (64 bytes) - 00 40 bf 00 00 00 00 00 00 00 00 00 00 00 00 00 
+Interface 0, Command 0x03: FAILED (Protocol error)
+Interface 0, Command 0x04: FAILED (No such device)
+Interface 0, Command 0x05: FAILED (No such device)
+Interface 0, Command 0x10: FAILED (No such device)
+Interface 0, Command 0x20: FAILED (No such device)
+Interface 0, Command 0x30: FAILED (No such device)
+Interface 0, Command 0x40: FAILED (No such device)
+Interface 0, Command 0x50: FAILED (No such device)
+Interface 0, Command 0xF0: FAILED (No such device)
+Interface 0, Command 0xFF: FAILED (No such device)

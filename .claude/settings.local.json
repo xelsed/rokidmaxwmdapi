@@ -43,7 +43,8 @@
       "Bash(amixer:*)",
       "Bash($CC:*)",
       "Bash(./rokid_sensor_probe)",
-      "Bash(./test_usb_permission.sh:*)"
+      "Bash(./test_usb_permission.sh:*)",
+      "Bash(grep:*)"
     ],
     "deny": []
   }
