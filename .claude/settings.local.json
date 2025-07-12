@@ -36,7 +36,9 @@
       "Bash(./rokid_hid_probe)",
       "Bash(./rokid_usb_deep_analysis:*)",
       "Bash(termux-usb:*)",
-      "Bash(chmod:*)"
+      "Bash(chmod:*)",
+      "Bash(./rokid_adb_telemetry.sh:*)",
+      "Bash(./rokid_network_scan.sh:*)"
     ],
     "deny": []
   }
