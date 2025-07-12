@@ -14,3 +14,10 @@ CRASH #6: Device disconnected during scanner execution - CHECKING: Device status
 COMMITTING: Critical findings before attempting final scan
 FINAL ATTEMPT: Running quick vendor command test on device 008
 SUCCESS: Final interface test confirmed on device 008 - COMMITTING: Final status
+ANALYZING: Crash pattern from logs
+COMPILING: stable_command_scanner.c with anti-crash measures
+CHECKING: Current USB device
+RUNNING: stable_command_scanner on device 008 with crash prevention
+CRASH RECOVERY: Checking device after crash
+RUNNING: stable_command_scanner on device 009 with anti-crash measures
+RUNNING: stable_command_scanner on device 009 with anti-crash measures

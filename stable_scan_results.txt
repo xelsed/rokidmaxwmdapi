@@ -1,0 +1,19 @@
+=== Stable USB Command Scan Results ===
+Date: Sun Jul 13 01:06:44 2025
+Testing interfaces 0,1,2 only
+
+Interface 0, Command 0x00: SUCCESS (64 bytes) - 00 40 bf 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  [Telemetry format]
+Interface 0, Command 0x03: FAILED (Protocol error)
+Interface 0, Command 0x04: FAILED (No such device)
+Interface 0, Command 0x05: FAILED (No such device)
+Interface 0, Command 0x10: FAILED (No such device)
+Interface 0, Command 0x11: FAILED (No such device)
+Interface 0, Command 0x12: FAILED (No such device)
+Interface 0, Command 0x13: FAILED (No such device)
+Interface 0, Command 0x20: FAILED (No such device)
+Interface 0, Command 0x21: FAILED (No such device)
+Interface 0, Command 0x30: FAILED (No such device)
+Interface 0, Command 0x31: FAILED (No such device)
+Interface 0, Command 0x40: FAILED (No such device)
+Interface 0, Command 0x41: FAILED (No such device)
+Interface 0, Command 0x50: FAILED (No such device)
