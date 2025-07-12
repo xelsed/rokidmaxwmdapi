@@ -1,1 +1,20 @@
 [2025-07-12 23:10:46] Auto-commit cycle starting...
+[main 04d718a] Auto-update: Rokid hardware exploration - 2025-07-12 23:10:46
+ 17 files changed, 3118 insertions(+), 1 deletion(-)
+ create mode 100644 auto_commit.log
+ create mode 100755 auto_commit.sh
+ create mode 100644 exploration_status.md
+ create mode 100644 lastconv.txt
+ create mode 100755 rokid_audio_analysis
+ create mode 100644 rokid_audio_analysis.c
+ create mode 100755 rokid_telemetry_env
+ create mode 100644 rokid_telemetry_env.c
+ create mode 100755 rokid_telemetry_fd
+ create mode 100644 rokid_telemetry_fd.c
+ create mode 100755 rokid_telemetry_nonroot
+ create mode 100644 rokid_telemetry_nonroot.c
+ create mode 100755 rokid_usb_deep_analysis
+ create mode 100644 rokid_usb_deep_analysis.c
+ create mode 100644 rokid_usb_wrapper.sh
+ create mode 100755 test_usb_fd.sh
+[2025-07-12 23:10:46] Changes committed
