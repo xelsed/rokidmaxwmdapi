@@ -1,0 +1,63 @@
+/sys/devices/platform/soc/ac15000.qcom,cci0/ac15000.qcom,cci0:qcom,cam-sensor0:
+total 0
+drwxr-xr-x 3 root root    0 Jul 13 00:08 .
+drwxr-xr-x 9 root root    0 Jul 13 00:08 ..
+-rw-r--r-- 1 root root 4096 Jul 13 00:09 driver_override
+-r--r--r-- 1 root root 4096 Jul 13 00:09 modalias
+lrwxrwxrwx 1 root root    0 Jul 13 00:08 of_node -> ../../../../../firmware/devicetree/base/soc/qcom,cci0@ac15000/qcom,cam-sensor0
+drwxr-xr-x 2 root root    0 Jul 12 23:44 power
+lrwxrwxrwx 1 root root    0 Jul 13 00:09 subsystem -> ../../../../../bus/platform
+lrwxrwxrwx 1 root root    0 Jul 13 00:09 supplier:platform:17a00000.rsc:rpmh-regulator-bobe1 -> ../../../../virtual/devlink/platform:17a00000.rsc:rpmh-regulator-bobe1--platform:ac15000.qcom,cci0:qcom,cam-sensor0
+lrwxrwxrwx 1 root root    0 Jul 13 00:09 supplier:platform:ade0000.clock-controller -> ../../../../virtual/devlink/platform:ade0000.clock-controller--platform:ac15000.qcom,cci0:qcom,cam-sensor0
+lrwxrwxrwx 1 root root    0 Jul 13 00:09 supplier:platform:adf4004.qcom,gdsc -> ../../../../virtual/devlink/platform:adf4004.qcom,gdsc--platform:ac15000.qcom,cci0:qcom,cam-sensor0
+lrwxrwxrwx 1 root root    0 Jul 13 00:09 supplier:platform:f000000.pinctrl -> ../../../../virtual/devlink/platform:f000000.pinctrl--platform:ac15000.qcom,cci0:qcom,cam-sensor0
+-rw-r--r-- 1 root root 4096 Jul 13 00:09 uevent
+-r--r--r-- 1 root root 4096 Jul 13 00:09 waiting_for_supplier
+
+/sys/devices/platform/soc/ac15000.qcom,cci0/ac15000.qcom,cci0:qcom,cam-sensor1:
+total 0
+drwxr-xr-x 3 root root    0 Jul 13 00:08 .
+drwxr-xr-x 9 root root    0 Jul 13 00:08 ..
+-rw-r--r-- 1 root root 4096 Jul 13 00:09 driver_override
+-r--r--r-- 1 root root 4096 Jul 13 00:09 modalias
+lrwxrwxrwx 1 root root    0 Jul 13 00:08 of_node -> ../../../../../firmware/devicetree/base/soc/qcom,cci0@ac15000/qcom,cam-sensor1
+drwxr-xr-x 2 root root    0 Jul 12 23:44 power
+lrwxrwxrwx 1 root root    0 Jul 13 00:09 subsystem -> ../../../../../bus/platform
+lrwxrwxrwx 1 root root    0 Jul 13 00:09 supplier:platform:17a00000.rsc:rpmh-regulator-bobe1 -> ../../../../virtual/devlink/platform:17a00000.rsc:rpmh-regulator-bobe1--platform:ac15000.qcom,cci0:qcom,cam-sensor1
+lrwxrwxrwx 1 root root    0 Jul 13 00:09 supplier:platform:ade0000.clock-controller -> ../../../../virtual/devlink/platform:ade0000.clock-controller--platform:ac15000.qcom,cci0:qcom,cam-sensor1
+lrwxrwxrwx 1 root root    0 Jul 13 00:09 supplier:platform:adf4004.qcom,gdsc -> ../../../../virtual/devlink/platform:adf4004.qcom,gdsc--platform:ac15000.qcom,cci0:qcom,cam-sensor1
+lrwxrwxrwx 1 root root    0 Jul 13 00:09 supplier:platform:f000000.pinctrl -> ../../../../virtual/devlink/platform:f000000.pinctrl--platform:ac15000.qcom,cci0:qcom,cam-sensor1
+-rw-r--r-- 1 root root 4096 Jul 13 00:09 uevent
+-r--r--r-- 1 root root 4096 Jul 13 00:09 waiting_for_supplier
+[camera.disable_zsl_mode]: [1]
+[init.svc.cameraserver]: [running]
+[ro.camera.enableCamera1MaxZsl]: [1]
+[rokid.camera.lock.roll]: [False]
+=== Rokid Max2 Camera Detection ===
+Searching for tracking cameras on headset
+
+=== Checking /dev/video32 ===
+Cannot open (need camera permissions)
+
+=== Checking /dev/video33 ===
+Cannot open (need camera permissions)
+
+=== Camera System Properties ===
+[camera.disable_zsl_mode]: [1]
+[init.svc.cameraserver]: [running]
+[init.svc_debug_pid.cameraserver]: [1253]
+[persist.vendor.camera.privapp.list]: [org.codeaurora.snapcam]
+[ro.boottime.cameraserver]: [7719474578]
+[ro.camera.enableCamera1MaxZsl]: [1]
+[rokid.camera.lock.roll]: [False]
+[vendor.camera.aux.packagelist]: [org.codeaurora.snapcam]
+
+=== Camera Hardware Analysis ===
+
+Camera service status:
+
+Rokid camera properties:
+
+=== Conclusion ===
+Camera hardware present but access restricted
+Would need root or camera permissions for full analysis
