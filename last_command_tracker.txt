@@ -21,3 +21,16 @@ RUNNING: stable_command_scanner on device 008 with crash prevention
 CRASH RECOVERY: Checking device after crash
 RUNNING: stable_command_scanner on device 009 with anti-crash measures
 RUNNING: stable_command_scanner on device 009 with anti-crash measures
+CHECKING: Device status after documentation update
+COMPILING: safe_command_tester for individual command testing
+TESTING: Known command 0x01 on device 010
+TESTING: Command 0x00 (device info?)
+TESTING: Command 0x03
+CRASH RECOVERY: After testing command 0x03
+TESTING: Command 0x04 (skipping 0x03 that crashed)
+TESTING: Command 0x05
+TESTING: Command 0x10 (display control range?)
+TESTING: Command 0x20 (configuration range?)
+TESTING: Command 0xF0 (factory/debug range?)
+COMPILING: test_set_command.c
+RUNNING: test_set_command on device 011

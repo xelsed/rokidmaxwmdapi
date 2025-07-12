@@ -44,7 +44,8 @@
       "Bash($CC:*)",
       "Bash(./rokid_sensor_probe)",
       "Bash(./test_usb_permission.sh:*)",
-      "Bash(grep:*)"
+      "Bash(grep:*)",
+      "Bash(./safe_command_tester:*)"
     ],
     "deny": []
   }
