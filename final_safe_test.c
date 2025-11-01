@@ -7,6 +7,7 @@
 #include <sys/ioctl.h>
 #include <linux/usbdevice_fs.h>
 #include <stdint.h>
+#include "usb_cleanup.h"  // Cleanup handler utilities
 
 void check_authentication_need(int fd) {
     struct usbdevfs_ctrltransfer ctrl = {0};
@@ -98,14 +99,19 @@ int main() {
     int usb_fd = -1;
     char *fd_str = getenv("TERMUX_USB_FD");
     if (fd_str) usb_fd = atoi(fd_str);
-    
+
     if (usb_fd < 0) {
-        printf("No USB file descriptor\n");
+        fprintf(stderr, "ERROR: No USB file descriptor\n");
+        fprintf(stderr, "Run via: termux-usb -r /dev/bus/usb/XXX/YYY ./final_safe_test\n");
         return 1;
     }
-    
-    printf("Final safe exploration after crashes...\n\n");
-    
+
+    // Setup cleanup handlers for graceful shutdown
+    setup_cleanup_handlers(usb_fd);
+
+    printf("Final safe exploration after crashes...\n");
+    printf("Press Ctrl+C to exit safely\n\n");
+
     check_authentication_need(usb_fd);
     document_findings(usb_fd);
     
@@ -137,6 +143,10 @@ int main() {
     printf("   - Control displays (HDMI/DP only)\n");
     printf("   - Access cameras (if they exist)\n");
     printf("   - Enable 6DOF tracking\n");
-    
+
+    // Clean up before exit
+    cleanup_usb();
+    printf("\nUSB device released cleanly\n");
+
     return 0;
 }

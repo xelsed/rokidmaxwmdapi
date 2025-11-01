@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Music Immersion - Rokid Max</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        #container {
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        #controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+        }
+        
+        button:active {
+            transform: scale(0.95);
+        }
+        
+        #status {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        
+        .slider {
+            width: 200px;
+            margin: 10px 0;
+        }
+        
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+    
+    <div id="controls">
+        <h2>AR Music Immersion</h2>
+        <button id="startBtn">Start Experience</button>
+        <button id="arBtn">Enter AR Mode</button>
+        <button id="musicBtn">Play Music</button>
+        
+        <label>Visualization: <span id="vizName">Particles</span></label>
+        <input type="range" id="vizSlider" class="slider" min="0" max="4" value="0">
+        
+        <label>Music Intensity: <span id="intensityValue">50</span>%</label>
+        <input type="range" id="intensitySlider" class="slider" min="0" max="100" value="50">
+        
+        <label>Color Theme: <span id="colorName">Cosmic</span></label>
+        <input type="range" id="colorSlider" class="slider" min="0" max="3" value="0">
+        
+        <div id="status">Ready to start...</div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+    <script>
+        class ARMusicApp {
+            constructor() {
+                this.scene = null;
+                this.camera = null;
+                this.renderer = null;
+                this.visualizations = [];
+                this.currentViz = 0;
+                this.musicIntensity = 0.5;
+                this.isPlaying = false;
+                this.synths = [];
+                this.analyser = null;
+                this.xrSession = null;
+                this.animationId = null;
+                
+                this.vizNames = ['Particles', 'Wave Field', 'Crystal', 'Tunnel', 'Galaxy'];
+                this.colorThemes = [
+                    { name: 'Cosmic', colors: [0x667eea, 0x764ba2, 0xf093fb] },
+                    { name: 'Ocean', colors: [0x00d2ff, 0x3a7bd5, 0x00a8ff] },
+                    { name: 'Fire', colors: [0xff6b6b, 0xfeca57, 0xff9ff3] },
+                    { name: 'Nature', colors: [0x00b894, 0x6c5ce7, 0x74b9ff] }
+                ];
+                this.currentTheme = 0;
+                
+                this.init();
+                this.setupEventListeners();
+            }
+            
+            init() {
+                // Create scene
+                this.scene = new THREE.Scene();
+                this.scene.fog = new THREE.Fog(0x000000, 1, 50);
+                
+                // Create camera
+                this.camera = new THREE.PerspectiveCamera(
+                    75,
+                    window.innerWidth / window.innerHeight,
+                    0.1,
+                    1000
+                );
+                this.camera.position.set(0, 1.6, 3);
+                this.camera.lookAt(0, 0, 0);
+                
+                // Create renderer
+                this.renderer = new THREE.WebGLRenderer({ 
+                    antialias: true,
+                    alpha: true
+                });
+                this.renderer.setSize(window.innerWidth, window.innerHeight);
+                this.renderer.setPixelRatio(window.devicePixelRatio);
+                this.renderer.xr.enabled = true;
+                document.getElementById('container').appendChild(this.renderer.domElement);
+                
+                // Add lights - CRITICAL for visibility
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+                this.scene.add(ambientLight);
+                
+                const directionalLight = new THREE.DirectionalLight(0xffffff, 0.6);
+                directionalLight.position.set(5, 10, 5);
+                this.scene.add(directionalLight);
+                
+                const pointLight = new THREE.PointLight(0x667eea, 1, 20);
+                pointLight.position.set(0, 2, 0);
+                this.scene.add(pointLight);
+                
+                // Create initial visualizations
+                this.createVisualizations();
+                
+                // Start animation
+                this.animate();
+                
+                this.updateStatus('App initialized successfully');
+            }
+            
+            createVisualizations() {
+                // Clear existing visualizations
+                this.visualizations.forEach(viz => {
+                    if (viz && viz.parent) {
+                        viz.parent.remove(viz);
+                    }
+                });
+                this.visualizations = [];
+                
+                // 1. Particle Cloud - Floating particles that form a sphere
+                const particleGroup = new THREE.Group();
+                const particleGeometry = new THREE.BufferGeometry();
+                const particleCount = 8000;
+                const positions = new Float32Array(particleCount * 3);
+                const colors = new Float32Array(particleCount * 3);
+                const sizes = new Float32Array(particleCount);
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const phi = Math.acos(-1 + (2 * i) / particleCount);
+                    const theta = Math.sqrt(particleCount * Math.PI) * phi;
+                    const radius = 3 + Math.random() * 2;
+                    
+                    positions[i * 3] = radius * Math.cos(theta) * Math.sin(phi);
+                    positions[i * 3 + 1] = radius * Math.sin(theta) * Math.sin(phi);
+                    positions[i * 3 + 2] = radius * Math.cos(phi);
+                    
+                    const color = new THREE.Color(this.colorThemes[this.currentTheme].colors[Math.floor(Math.random() * 3)]);
+                    colors[i * 3] = color.r;
+                    colors[i * 3 + 1] = color.g;
+                    colors[i * 3 + 2] = color.b;
+                    
+                    sizes[i] = Math.random() * 0.1 + 0.05;
+                }
+                
+                particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                particleGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+                particleGeometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+                
+                const particleMaterial = new THREE.PointsMaterial({
+                    size: 0.08,
+                    vertexColors: true,
+                    transparent: true,
+                    opacity: 0.9,
+                    sizeAttenuation: true,
+                    blending: THREE.AdditiveBlending
+                });
+                
+                const particles = new THREE.Points(particleGeometry, particleMaterial);
+                particleGroup.add(particles);
+                particleGroup.visible = true;
+                this.visualizations.push(particleGroup);
+                this.scene.add(particleGroup);
+                
+                // 2. Wave Ocean - Animated ocean of waves
+                const waveGroup = new THREE.Group();
+                const waveGeometry = new THREE.PlaneGeometry(20, 20, 100, 100);
+                const waveMaterial = new THREE.ShaderMaterial({
+                    uniforms: {
+                        time: { value: 0 },
+                        color1: { value: new THREE.Color(this.colorThemes[this.currentTheme].colors[0]) },
+                        color2: { value: new THREE.Color(this.colorThemes[this.currentTheme].colors[1]) }
+                    },
+                    vertexShader: `
+                        varying vec3 vPosition;
+                        uniform float time;
+                        void main() {
+                            vPosition = position;
+                            vec3 pos = position;
+                            float wave1 = sin(position.x * 0.5 + time) * 0.5;
+                            float wave2 = sin(position.y * 0.3 + time * 1.5) * 0.3;
+                            pos.z = wave1 + wave2;
+                            gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+                        }
+                    `,
+                    fragmentShader: `
+                        uniform vec3 color1;
+                        uniform vec3 color2;
+                        varying vec3 vPosition;
+                        void main() {
+                            float mixer = (vPosition.z + 1.0) * 0.5;
+                            vec3 color = mix(color1, color2, mixer);
+                            gl_FragColor = vec4(color, 0.8);
+                        }
+                    `,
+                    transparent: true,
+                    side: THREE.DoubleSide
+                });
+                const wave = new THREE.Mesh(waveGeometry, waveMaterial);
+                wave.rotation.x = -Math.PI / 2;
+                wave.position.y = -2;
+                wave.userData.shader = waveMaterial;
+                waveGroup.add(wave);
+                waveGroup.visible = false;
+                this.visualizations.push(waveGroup);
+                this.scene.add(waveGroup);
+                
+                // 3. Crystal Formation - Multiple rotating crystals
+                const crystalGroup = new THREE.Group();
+                for (let i = 0; i < 7; i++) {
+                    const size = 0.5 + Math.random() * 0.5;
+                    const geometry = i % 2 === 0 ? 
+                        new THREE.IcosahedronGeometry(size, 1) : 
+                        new THREE.OctahedronGeometry(size, 0);
+                    
+                    const material = new THREE.MeshPhongMaterial({
+                        color: this.colorThemes[this.currentTheme].colors[i % 3],
+                        emissive: this.colorThemes[this.currentTheme].colors[(i + 1) % 3],
+                        emissiveIntensity: 0.2,
+                        shininess: 100,
+                        specular: 0xffffff,
+                        transparent: true,
+                        opacity: 0.7 + Math.random() * 0.3
+                    });
+                    
+                    const crystal = new THREE.Mesh(geometry, material);
+                    const angle = (i / 7) * Math.PI * 2;
+                    crystal.position.x = Math.cos(angle) * 2;
+                    crystal.position.y = Math.sin(i * 0.5) * 0.5;
+                    crystal.position.z = Math.sin(angle) * 2;
+                    crystal.rotation.x = Math.random() * Math.PI;
+                    crystal.rotation.y = Math.random() * Math.PI;
+                    crystal.userData.rotationSpeed = {
+                        x: Math.random() * 0.02 - 0.01,
+                        y: Math.random() * 0.02 - 0.01,
+                        z: Math.random() * 0.02 - 0.01
+                    };
+                    crystalGroup.add(crystal);
+                }
+                crystalGroup.visible = false;
+                this.visualizations.push(crystalGroup);
+                this.scene.add(crystalGroup);
+                
+                // 4. Neon Tunnel - Concentric rings forming a tunnel
+                const tunnelGroup = new THREE.Group();
+                for (let i = 0; i < 20; i++) {
+                    const radius = 2 + i * 0.1;
+                    const geometry = new THREE.TorusGeometry(radius, 0.05, 8, 32);
+                    const material = new THREE.MeshBasicMaterial({
+                        color: new THREE.Color().setHSL((i / 20) * 0.3 + 0.5, 1.0, 0.5),
+                        emissive: new THREE.Color().setHSL((i / 20) * 0.3 + 0.5, 1.0, 0.3),
+                        emissiveIntensity: 0.5
+                    });
+                    const ring = new THREE.Mesh(geometry, material);
+                    ring.position.z = -i * 0.5;
+                    ring.userData.baseZ = -i * 0.5;
+                    tunnelGroup.add(ring);
+                }
+                tunnelGroup.rotation.x = Math.PI / 2;
+                tunnelGroup.visible = false;
+                this.visualizations.push(tunnelGroup);
+                this.scene.add(tunnelGroup);
+                
+                // 5. Spiral Galaxy - Rotating spiral arms
+                const galaxyGroup = new THREE.Group();
+                const galaxyGeometry = new THREE.BufferGeometry();
+                const galaxyCount = 15000;
+                const galaxyPositions = new Float32Array(galaxyCount * 3);
+                const galaxyColors = new Float32Array(galaxyCount * 3);
+                const galaxySizes = new Float32Array(galaxyCount);
+                
+                for (let i = 0; i < galaxyCount; i++) {
+                    const radius = Math.random() * 6;
+                    const spinAngle = radius * 3;
+                    const branchAngle = (i % 5) * (Math.PI * 2 / 5);
+                    const randomness = Math.pow(Math.random(), 3) * (Math.random() < 0.5 ? 1 : -1);
+                    
+                    galaxyPositions[i * 3] = Math.cos(branchAngle + spinAngle) * radius + randomness;
+                    galaxyPositions[i * 3 + 1] = (Math.random() - 0.5) * 0.3 * (1 - radius / 6);
+                    galaxyPositions[i * 3 + 2] = Math.sin(branchAngle + spinAngle) * radius + randomness;
+                    
+                    const mixedColor = new THREE.Color();
+                    const colorIndex = Math.floor((radius / 6) * 3);
+                    mixedColor.copy(new THREE.Color(this.colorThemes[this.currentTheme].colors[colorIndex % 3]));
+                    
+                    const intensity = 1 - (radius / 6);
+                    galaxyColors[i * 3] = mixedColor.r * intensity;
+                    galaxyColors[i * 3 + 1] = mixedColor.g * intensity;
+                    galaxyColors[i * 3 + 2] = mixedColor.b * intensity;
+                    
+                    galaxySizes[i] = Math.random() * 0.03 + 0.01;
+                }
+                
+                galaxyGeometry.setAttribute('position', new THREE.BufferAttribute(galaxyPositions, 3));
+                galaxyGeometry.setAttribute('color', new THREE.BufferAttribute(galaxyColors, 3));
+                galaxyGeometry.setAttribute('size', new THREE.BufferAttribute(galaxySizes, 1));
+                
+                const galaxyMaterial = new THREE.PointsMaterial({
+                    size: 0.03,
+                    vertexColors: true,
+                    transparent: true,
+                    opacity: 0.9,
+                    sizeAttenuation: true,
+                    blending: THREE.AdditiveBlending
+                });
+                
+                const galaxy = new THREE.Points(galaxyGeometry, galaxyMaterial);
+                galaxyGroup.add(galaxy);
+                galaxyGroup.visible = false;
+                this.visualizations.push(galaxyGroup);
+                this.scene.add(galaxyGroup);
+            }
+            
+            setupEventListeners() {
+                document.getElementById('startBtn').addEventListener('click', () => this.start());
+                document.getElementById('arBtn').addEventListener('click', () => this.enterAR());
+                document.getElementById('musicBtn').addEventListener('click', () => this.toggleMusic());
+                
+                document.getElementById('vizSlider').addEventListener('input', (e) => {
+                    this.switchVisualization(parseInt(e.target.value));
+                });
+                
+                document.getElementById('intensitySlider').addEventListener('input', (e) => {
+                    this.musicIntensity = e.target.value / 100;
+                    document.getElementById('intensityValue').textContent = e.target.value;
+                    this.updateMusicIntensity();
+                });
+                
+                document.getElementById('colorSlider').addEventListener('input', (e) => {
+                    this.currentTheme = parseInt(e.target.value);
+                    document.getElementById('colorName').textContent = this.colorThemes[this.currentTheme].name;
+                    this.createVisualizations();
+                    this.switchVisualization(this.currentViz);
+                });
+                
+                window.addEventListener('resize', () => {
+                    this.camera.aspect = window.innerWidth / window.innerHeight;
+                    this.camera.updateProjectionMatrix();
+                    this.renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+            }
+            
+            switchVisualization(index) {
+                // Smooth transition with fade effect
+                const fadeOutDuration = 500;
+                const fadeInDuration = 500;
+                
+                // Fade out current visualization
+                const currentViz = this.visualizations[this.currentViz];
+                if (currentViz && currentViz.visible) {
+                    this.fadeVisualization(currentViz, 1, 0, fadeOutDuration, () => {
+                        currentViz.visible = false;
+                        
+                        // Fade in new visualization
+                        const newViz = this.visualizations[index];
+                        if (newViz) {
+                            newViz.visible = true;
+                            this.fadeVisualization(newViz, 0, 1, fadeInDuration);
+                        }
+                    });
+                } else {
+                    // Direct switch if no current visualization
+                    this.visualizations.forEach((viz, i) => {
+                        if (viz) viz.visible = (i === index);
+                    });
+                }
+                
+                this.currentViz = index;
+                document.getElementById('vizName').textContent = this.vizNames[index];
+                this.updateStatus(`Switched to ${this.vizNames[index]} visualization`);
+            }
+            
+            fadeVisualization(vizGroup, startOpacity, endOpacity, duration, callback) {
+                const startTime = Date.now();
+                const animate = () => {
+                    const elapsed = Date.now() - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const opacity = startOpacity + (endOpacity - startOpacity) * progress;
+                    
+                    // Update opacity for all children
+                    vizGroup.traverse((child) => {
+                        if (child.material) {
+                            if (Array.isArray(child.material)) {
+                                child.material.forEach(mat => {
+                                    if (mat.transparent) mat.opacity = opacity * (mat.userData.baseOpacity || 1);
+                                });
+                            } else {
+                                if (child.material.transparent) {
+                                    child.material.opacity = opacity * (child.material.userData.baseOpacity || 1);
+                                }
+                            }
+                        }
+                    });
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(animate);
+                    } else if (callback) {
+                        callback();
+                    }
+                };
+                
+                // Store base opacity values
+                vizGroup.traverse((child) => {
+                    if (child.material) {
+                        if (Array.isArray(child.material)) {
+                            child.material.forEach(mat => {
+                                if (!mat.userData.baseOpacity) {
+                                    mat.userData.baseOpacity = mat.opacity || 1;
+                                }
+                            });
+                        } else {
+                            if (!child.material.userData.baseOpacity) {
+                                child.material.userData.baseOpacity = child.material.opacity || 1;
+                            }
+                        }
+                    }
+                });
+                
+                animate();
+            }
+            
+            async start() {
+                try {
+                    // Initialize audio context
+                    await Tone.start();
+                    this.setupAudio();
+                    this.updateStatus('Experience started! Use controls to customize.');
+                    document.getElementById('startBtn').textContent = 'Restart';
+                } catch (error) {
+                    this.updateStatus('Error starting: ' + error.message);
+                }
+            }
+            
+            setupAudio() {
+                // Create synthesizers for algorithmic music
+                const reverb = new Tone.Reverb(3).toDestination();
+                const delay = new Tone.Delay(0.5, 0.7).connect(reverb);
+                const filter = new Tone.Filter(800, "lowpass").connect(delay);
+                
+                // Main synth
+                this.synths[0] = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "sine" },
+                    envelope: {
+                        attack: 0.5,
+                        decay: 0.2,
+                        sustain: 0.3,
+                        release: 1
+                    }
+                }).connect(filter);
+                
+                // Bass synth
+                this.synths[1] = new Tone.MonoSynth({
+                    oscillator: { type: "sawtooth" },
+                    envelope: {
+                        attack: 0.1,
+                        decay: 0.3,
+                        sustain: 0.4,
+                        release: 0.8
+                    }
+                }).connect(reverb);
+                
+                // Pad synth
+                this.synths[2] = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: {
+                        attack: 2,
+                        decay: 1,
+                        sustain: 0.5,
+                        release: 2
+                    }
+                }).connect(reverb);
+                
+                // Analyzer for visualization
+                this.analyser = new Tone.Analyser("waveform", 256);
+                Tone.Destination.connect(this.analyser);
+            }
+            
+            toggleMusic() {
+                if (!this.synths[0]) {
+                    this.updateStatus('Please start experience first');
+                    return;
+                }
+                
+                if (this.isPlaying) {
+                    Tone.Transport.stop();
+                    this.isPlaying = false;
+                    document.getElementById('musicBtn').textContent = 'Play Music';
+                    this.updateStatus('Music stopped');
+                } else {
+                    this.startAlgorithmicMusic();
+                    this.isPlaying = true;
+                    document.getElementById('musicBtn').textContent = 'Stop Music';
+                    this.updateStatus('Playing algorithmic music');
+                }
+            }
+            
+            startAlgorithmicMusic() {
+                Tone.Transport.bpm.value = 120;
+                
+                // Chord progression
+                const chords = [
+                    ["C4", "E4", "G4", "B4"],
+                    ["A3", "C4", "E4", "G4"],
+                    ["F3", "A3", "C4", "E4"],
+                    ["G3", "B3", "D4", "F4"]
+                ];
+                
+                let chordIndex = 0;
+                
+                // Main melody pattern
+                const melodyPattern = new Tone.Pattern((time, note) => {
+                    this.synths[0].triggerAttackRelease(note, "8n", time);
+                }, ["C5", "D5", "E5", "G5", "E5", "D5"], "randomWalk");
+                
+                // Bass pattern
+                const bassPattern = new Tone.Pattern((time, note) => {
+                    this.synths[1].triggerAttackRelease(note, "4n", time);
+                }, ["C2", "G2", "A2", "F2"], "up");
+                
+                // Chord loop
+                const chordLoop = new Tone.Loop((time) => {
+                    this.synths[2].triggerAttackRelease(chords[chordIndex], "2n", time);
+                    chordIndex = (chordIndex + 1) % chords.length;
+                }, "1n");
+                
+                melodyPattern.start(0);
+                bassPattern.start(0);
+                chordLoop.start(0);
+                
+                Tone.Transport.start();
+            }
+            
+            updateMusicIntensity() {
+                if (this.synths[0]) {
+                    this.synths.forEach(synth => {
+                        synth.volume.value = -30 + (this.musicIntensity * 30);
+                    });
+                }
+            }
+            
+            async enterAR() {
+                if (!navigator.xr) {
+                    this.updateStatus('WebXR not supported on this device');
+                    return;
+                }
+                
+                try {
+                    const supported = await navigator.xr.isSessionSupported('immersive-ar');
+                    if (!supported) {
+                        this.updateStatus('AR not supported, trying VR mode...');
+                        await this.enterVR();
+                        return;
+                    }
+                    
+                    this.xrSession = await navigator.xr.requestSession('immersive-ar', {
+                        requiredFeatures: ['local'],
+                        optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking']
+                    });
+                    
+                    this.xrSession.addEventListener('end', () => {
+                        this.xrSession = null;
+                        this.updateStatus('AR session ended');
+                    });
+                    
+                    await this.renderer.xr.setSession(this.xrSession);
+                    this.updateStatus('Entered AR mode');
+                    
+                } catch (error) {
+                    this.updateStatus('AR error: ' + error.message);
+                    console.error('AR Error:', error);
+                }
+            }
+            
+            async enterVR() {
+                try {
+                    this.xrSession = await navigator.xr.requestSession('immersive-vr', {
+                        requiredFeatures: ['local'],
+                        optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking']
+                    });
+                    
+                    await this.renderer.xr.setSession(this.xrSession);
+                    this.updateStatus('Entered VR mode');
+                } catch (error) {
+                    this.updateStatus('VR not available, running in 3D mode');
+                }
+            }
+            
+            animate() {
+                this.animationId = this.renderer.setAnimationLoop(() => {
+                    const time = Date.now() * 0.001;
+                    
+                    // Animate visualizations with unique behaviors
+                    if (this.visualizations[0] && this.visualizations[0].visible) {
+                        // Particle Cloud - Breathing sphere effect
+                        this.visualizations[0].rotation.y = time * 0.1;
+                        this.visualizations[0].rotation.x = Math.sin(time * 0.3) * 0.2;
+                        const scale = 1 + Math.sin(time * 0.5) * 0.2 * this.musicIntensity;
+                        this.visualizations[0].scale.setScalar(scale);
+                        
+                        // Pulse particles
+                        const particles = this.visualizations[0].children[0];
+                        if (particles && particles.geometry) {
+                            const positions = particles.geometry.attributes.position.array;
+                            const basePositions = particles.geometry.userData.basePositions || positions.slice();
+                            if (!particles.geometry.userData.basePositions) {
+                                particles.geometry.userData.basePositions = basePositions;
+                            }
+                            for (let i = 0; i < positions.length; i += 3) {
+                                const pulse = 1 + Math.sin(time * 2 + i * 0.01) * 0.1 * this.musicIntensity;
+                                positions[i] = basePositions[i] * pulse;
+                                positions[i + 1] = basePositions[i + 1] * pulse;
+                                positions[i + 2] = basePositions[i + 2] * pulse;
+                            }
+                            particles.geometry.attributes.position.needsUpdate = true;
+                        }
+                    }
+                    
+                    if (this.visualizations[1] && this.visualizations[1].visible) {
+                        // Wave Ocean - Shader-based wave animation
+                        const wave = this.visualizations[1].children[0];
+                        if (wave && wave.userData.shader) {
+                            wave.userData.shader.uniforms.time.value = time * 2;
+                        }
+                    }
+                    
+                    if (this.visualizations[2] && this.visualizations[2].visible) {
+                        // Crystal Formation - Individual crystal rotations
+                        this.visualizations[2].rotation.y = time * 0.1;
+                        this.visualizations[2].children.forEach((crystal, i) => {
+                            if (crystal.userData.rotationSpeed) {
+                                crystal.rotation.x += crystal.userData.rotationSpeed.x;
+                                crystal.rotation.y += crystal.userData.rotationSpeed.y;
+                                crystal.rotation.z += crystal.userData.rotationSpeed.z;
+                            }
+                            const floatOffset = Math.sin(time + i) * 0.2;
+                            crystal.position.y = Math.sin(i * 0.5) * 0.5 + floatOffset;
+                            const scale = 1 + Math.sin(time * 3 + i) * 0.1 * this.musicIntensity;
+                            crystal.scale.setScalar(scale);
+                        });
+                    }
+                    
+                    if (this.visualizations[3] && this.visualizations[3].visible) {
+                        // Neon Tunnel - Ripple effect through rings
+                        this.visualizations[3].children.forEach((ring, i) => {
+                            const wave = Math.sin(time * 3 - i * 0.3) * 0.5 * this.musicIntensity;
+                            ring.position.z = ring.userData.baseZ + wave;
+                            ring.scale.setScalar(1 + Math.abs(wave) * 0.2);
+                            ring.material.emissiveIntensity = 0.5 + Math.abs(wave);
+                        });
+                        this.visualizations[3].rotation.z = time * 0.2;
+                    }
+                    
+                    if (this.visualizations[4] && this.visualizations[4].visible) {
+                        // Spiral Galaxy - Rotating with pulsing stars
+                        this.visualizations[4].rotation.y = time * 0.05;
+                        const galaxy = this.visualizations[4].children[0];
+                        if (galaxy && galaxy.material) {
+                            galaxy.material.size = 0.03 + Math.sin(time * 2) * 0.01 * this.musicIntensity;
+                        }
+                    }
+                    
+                    // Audio reactive effects
+                    if (this.analyser && this.isPlaying) {
+                        const waveform = this.analyser.getValue();
+                        const average = waveform.reduce((a, b) => Math.abs(a) + Math.abs(b)) / waveform.length;
+                        
+                        // Modulate point light intensity based on audio
+                        const pointLight = this.scene.children.find(child => child instanceof THREE.PointLight);
+                        if (pointLight) {
+                            pointLight.intensity = 0.5 + average * 2;
+                        }
+                    }
+                    
+                    this.renderer.render(this.scene, this.camera);
+                });
+            }
+            
+            updateStatus(message) {
+                document.getElementById('status').textContent = message;
+                console.log('Status:', message);
+            }
+        }
+        
+        // Initialize app when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            const app = new ARMusicApp();
+            console.log('AR Music App initialized');
+        });
+    </script>
+</body>
+</html>

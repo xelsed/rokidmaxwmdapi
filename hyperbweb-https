@@ -1,0 +1,198 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+# HyperBWeb HTTPS - Secure AR Music Web Launcher
+# Creates HTTPS server for WebXR compatibility
+
+echo "🔒 HyperBWeb HTTPS - Secure AR Music Launcher"
+echo "=============================================="
+
+# Default values
+PORT=8443
+FILE="ar-music-immersion.html"
+DIRECTORY="/data/data/com.termux/files/home/3dsynth/rokidmaxwmdapi"
+CERT_DIR="$DIRECTORY/ssl"
+
+# Parse command line arguments
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -p|--port)
+            PORT="$2"
+            shift 2
+            ;;
+        -f|--file)
+            FILE="$2"
+            shift 2
+            ;;
+        -d|--directory)
+            DIRECTORY="$2"
+            shift 2
+            ;;
+        -h|--help)
+            echo "HyperBWeb HTTPS - Secure AR Music Launcher"
+            echo ""
+            echo "Usage: hyperbweb-https [OPTIONS]"
+            echo ""
+            echo "Options:"
+            echo "  -p, --port PORT        Port number (default: 8443)"
+            echo "  -f, --file FILE        HTML file to serve (default: ar-music-immersion.html)"
+            echo "  -d, --directory DIR    Directory to serve from"
+            echo "  -h, --help            Show this help message"
+            echo ""
+            echo "Examples:"
+            echo "  hyperbweb-https                     # Start with defaults"
+            echo "  hyperbweb-https -p 9443             # Use port 9443"
+            echo ""
+            echo "Note: Creates self-signed SSL certificate automatically"
+            exit 0
+            ;;
+        *)
+            echo "Unknown option: $1"
+            echo "Use -h for help"
+            exit 1
+            ;;
+    esac
+done
+
+# Check if directory exists
+if [ ! -d "$DIRECTORY" ]; then
+    echo "❌ Error: Directory $DIRECTORY does not exist"
+    exit 1
+fi
+
+# Check if file exists
+if [ ! -f "$DIRECTORY/$FILE" ]; then
+    echo "❌ Error: File $DIRECTORY/$FILE does not exist"
+    echo "Available files:"
+    ls "$DIRECTORY"/*.html 2>/dev/null || echo "No HTML files found"
+    exit 1
+fi
+
+# Create SSL directory
+mkdir -p "$CERT_DIR"
+
+# Generate self-signed certificate if it doesn't exist
+if [ ! -f "$CERT_DIR/server.crt" ] || [ ! -f "$CERT_DIR/server.key" ]; then
+    echo "🔐 Generating self-signed SSL certificate..."
+    
+    openssl req -x509 -newkey rsa:4096 -keyout "$CERT_DIR/server.key" -out "$CERT_DIR/server.crt" \
+        -days 365 -nodes -subj "/C=US/ST=State/L=City/O=Organization/CN=localhost" \
+        -addext "subjectAltName=DNS:localhost,IP:127.0.0.1,IP:10.172.80.105" 2>/dev/null
+    
+    if [ $? -eq 0 ]; then
+        echo "✅ SSL certificate generated successfully"
+    else
+        echo "❌ Failed to generate SSL certificate"
+        exit 1
+    fi
+else
+    echo "✅ Using existing SSL certificate"
+fi
+
+# Get local IP address
+LOCAL_IP=$(ip route get 1.1.1.1 | grep -oP 'src \K\S+' 2>/dev/null || echo "localhost")
+
+echo "📁 Serving directory: $DIRECTORY"
+echo "📄 Main file: $FILE"
+echo "🔒 HTTPS Port: $PORT"
+echo "🔗 Local URL: https://localhost:$PORT/$FILE"
+echo "🔗 Network URL: https://$LOCAL_IP:$PORT/$FILE"
+echo ""
+echo "🎵 AR Music Immersion Features:"
+echo "   • Secure HTTPS for WebXR compatibility"
+echo "   • Self-signed certificate (accept in browser)"
+echo "   • Full AR mode support"
+echo "   • Hand gesture controls"
+echo "   • 5 immersive visualizations"
+echo ""
+echo "📱 Instructions:"
+echo "   1. Open the HTTPS URL in Chrome"
+echo "   2. Accept the self-signed certificate warning"
+echo "   3. Click 'Enter AR Mode'"
+echo "   4. Put on Rokid Max2 glasses"
+echo ""
+echo "🤲 Gesture Controls:"
+echo "   • Wave up/down → Volume"
+echo "   • Pinch & twist → Filter"
+echo "   • Point forward → Switch viz"
+echo "   • Air tap → Drums"
+echo ""
+echo "⚡ Starting HTTPS server..."
+echo "   Press Ctrl+C to stop"
+echo ""
+
+# Change to the directory
+cd "$DIRECTORY" || exit 1
+
+# Function to handle cleanup
+cleanup() {
+    echo ""
+    echo "🛑 Stopping HTTPS server..."
+    echo "✨ Thanks for using AR Music Immersion!"
+    exit 0
+}
+
+# Set up signal handlers
+trap cleanup SIGINT SIGTERM
+
+# Check if port is available
+if netstat -tuln 2>/dev/null | grep -q ":$PORT "; then
+    echo "⚠️  Warning: Port $PORT appears to be in use"
+    echo "   Trying to start anyway..."
+fi
+
+# Start the HTTPS server
+echo "🌟 HTTPS Server is running!"
+echo "   Browse to: https://localhost:$PORT/$FILE"
+echo "   ⚠️  Accept certificate warning when prompted"
+echo ""
+
+# Enhanced Python HTTPS server with CORS headers for WebXR
+python3 -c "
+import http.server
+import socketserver
+import ssl
+import os
+from functools import partial
+
+class CORSHTTPSRequestHandler(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # WebXR security headers
+        self.send_header('Cross-Origin-Embedder-Policy', 'require-corp')
+        self.send_header('Cross-Origin-Opener-Policy', 'same-origin')
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Headers', '*')
+        
+        # WebXR permissions
+        self.send_header('Permissions-Policy', 'camera=*, microphone=*, xr-spatial-tracking=*')
+        self.send_header('Feature-Policy', 'camera *; microphone *; xr-spatial-tracking *')
+        
+        # Security headers
+        self.send_header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('X-Frame-Options', 'SAMEORIGIN')
+        
+        super().end_headers()
+    
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.end_headers()
+    
+    def log_message(self, format, *args):
+        # Custom logging with HTTPS indicator
+        print(f'🔒 {self.address_string()} - {format % args}')
+
+# Create HTTPS server
+Handler = partial(CORSHTTPSRequestHandler)
+httpd = socketserver.TCPServer(('', $PORT), Handler)
+
+# Wrap with SSL
+context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+context.load_cert_chain('ssl/server.crt', 'ssl/server.key')
+httpd.socket = context.wrap_socket(httpd.socket, server_side=True)
+
+print(f'🔒 HTTPS AR Music server ready at https://localhost:$PORT/$FILE')
+print('⚠️  You will need to accept the self-signed certificate warning')
+print('🎵 WebXR AR mode should now work properly!')
+httpd.serve_forever()
+"
