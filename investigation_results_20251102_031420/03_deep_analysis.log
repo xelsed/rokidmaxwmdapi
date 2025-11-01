@@ -1,0 +1,145 @@
+
+[36m[1m╔══════════════════════════════════════════════════════════════╗
+║     ROKID MAX2 DEEP PACKET ANALYZER                         ║
+║     Finding the REAL IMU data location                      ║
+╚══════════════════════════════════════════════════════════════╝
+[0m
+[32m✓ USB file descriptor: 7
+[0m[32m✓ Direct hardware access - REAL DATA
+[0m[33m[1m
+╔══ STEP 1: Scanning for Float Values ══╗
+[0m[36mLooking for values that might be sensor data...
+[0m
+[1mFloat values in packet (as 32-bit floats):
+[0m  Offset 456:  -0.624312
+  Offset 460:  +9.773712
+  Offset 464:  +0.554944
+  Offset 468:  -0.064766
+  Offset 472:  -0.008554
+  Offset 476:  -0.004888
+  Offset 480: -35.250000[33m ← LIKELY MAGNETOMETER[0m
+  Offset 484: -55.650002[33m ← LIKELY MAGNETOMETER[0m
+  Offset 488: -14.700000[33m ← LIKELY MAGNETOMETER[0m
+[33m[1m
+╔══ STEP 2: Scanning for 16-bit Integers ══╗
+[0m[36mMany IMUs use int16 format for raw data...
+[0m
+[1mSignificant int16 values (scaled to sensor ranges):
+[0m  Offset  68: raw=   512 as_accel= +0.062g as_gyro=  +15.6°/s
+  Offset  76: raw=  1280 as_accel= +0.156g as_gyro=  +39.1°/s
+  Offset  78: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset  80: raw=  1348 as_accel= +0.165g as_gyro=  +41.1°/s
+  Offset  82: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset  84: raw=  1460 as_accel= +0.178g as_gyro=  +44.6°/s
+  Offset  86: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset  88: raw=  1524 as_accel= +0.186g as_gyro=  +46.5°/s
+  Offset  90: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset  92: raw=  1588 as_accel= +0.194g as_gyro=  +48.5°/s
+  Offset  94: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset  96: raw=  1652 as_accel= +0.202g as_gyro=  +50.4°/s
+  Offset  98: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset 100: raw=  1720 as_accel= +0.210g as_gyro=  +52.5°/s
+  Offset 102: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset 104: raw=  1788 as_accel= +0.218g as_gyro=  +54.6°/s
+  Offset 106: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset 108: raw=  1880 as_accel= +0.229g as_gyro=  +57.4°/s
+  Offset 110: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset 112: raw=  2592 as_accel= +0.316g as_gyro=  +79.1°/s
+  Offset 114: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset 208: raw=    51 as_accel= +0.006g as_gyro=   +1.6°/s
+  Offset 210: raw= 12858 as_accel= +1.570g as_gyro= +392.4°/s as_mag=  +39.2µT[33m ← MAG?[0m
+  Offset 216: raw=   232 as_accel= +0.028g as_gyro=   +7.1°/s
+  Offset 218: raw=   272 as_accel= +0.033g as_gyro=   +8.3°/s
+  Offset 232: raw=  1280 as_accel= +0.156g as_gyro=  +39.1°/s
+  Offset 238: raw=   512 as_accel= +0.062g as_gyro=  +15.6°/s
+  Offset 240: raw=  1280 as_accel= +0.156g as_gyro=  +39.1°/s
+  Offset 246: raw=   512 as_accel= +0.062g as_gyro=  +15.6°/s
+  Offset 248: raw=   216 as_accel= +0.026g as_gyro=   +6.6°/s
+  Offset 250: raw=   256 as_accel= +0.031g as_gyro=   +7.8°/s
+  Offset 252: raw= 12858 as_accel= +1.570g as_gyro= +392.4°/s as_mag=  +39.2µT[33m ← MAG?[0m
+  Offset 254: raw=    51 as_accel= +0.006g as_gyro=   +1.6°/s
+  Offset 328: raw=-13703 as_accel= -1.673g as_gyro= -418.2°/s as_mag=  -41.8µT[33m ← MAG?[0m
+  Offset 344: raw=   944 as_accel= +0.115g as_gyro=  +28.8°/s
+  Offset 346: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset 352: raw=-11752 as_accel= -1.435g as_gyro= -358.6°/s as_mag=  -35.9µT[33m ← MAG?[0m
+  Offset 368: raw= 21311 as_mag=  +65.0µT[33m ← MAG?[0m
+  Offset 370: raw=-26676 as_mag=  -81.4µT[33m ← MAG?[0m
+  Offset 372: raw=   134 as_accel= +0.016g as_gyro=   +4.1°/s
+  Offset 384: raw=-30120 as_mag=  -91.9µT[33m ← MAG?[0m
+  Offset 386: raw=   169 as_accel= +0.021g as_gyro=   +5.2°/s
+  Offset 392: raw=-10048 as_accel= -1.227g as_gyro= -306.6°/s as_mag=  -30.7µT[33m ← MAG?[0m
+  Offset 394: raw=   167 as_accel= +0.020g as_gyro=   +5.1°/s
+  Offset 400: raw= 14448 as_accel= +1.764g as_gyro= +440.9°/s as_mag=  +44.1µT[33m ← MAG?[0m
+  Offset 402: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset 416: raw=   255 as_accel= +0.031g as_gyro=   +7.8°/s
+  Offset 448: raw=   748 as_accel= +0.091g as_gyro=  +22.8°/s
+  Offset 450: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset 452: raw= 15640 as_accel= +1.909g as_gyro= +477.3°/s as_mag=  +47.7µT[33m ← MAG?[0m
+  Offset 454: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset 456: raw= 20493 as_mag=  +62.5µT[33m ← MAG?[0m
+  Offset 458: raw=-16614 as_mag=  -50.7µT[33m ← MAG?[0m
+  Offset 460: raw=-12436 as_accel= -1.518g as_gyro= -379.5°/s as_mag=  -38.0µT[33m ← MAG?[0m
+  Offset 462: raw= 16666 as_mag=  +50.9µT[33m ← MAG?[0m
+  Offset 464: raw=-25925 as_mag=  -79.1µT[33m ← MAG?[0m
+  Offset 466: raw= 16060 as_accel= +1.960g as_gyro= +490.1°/s as_mag=  +49.0µT[33m ← MAG?[0m
+  Offset 468: raw= 13925 as_accel= +1.700g as_gyro= +425.0°/s as_mag=  +42.5µT[33m ← MAG?[0m
+  Offset 470: raw=-17336 as_mag=  -52.9µT[33m ← MAG?[0m
+  Offset 472: raw= 11140 as_accel= +1.360g as_gyro= +340.0°/s as_mag=  +34.0µT[33m ← MAG?[0m
+  Offset 474: raw=-17248 as_mag=  -52.6µT[33m ← MAG?[0m
+  Offset 476: raw=  9051 as_accel= +1.105g[32m ← GRAVITY![0m as_gyro= +276.2°/s as_mag=  +27.6µT[33m ← MAG?[0m
+  Offset 478: raw=-17278 as_mag=  -52.7µT[33m ← MAG?[0m
+  Offset 480: raw= 26214 as_mag=  +80.0µT[33m ← MAG?[0m
+  Offset 482: raw=-15863 as_accel= -1.936g as_gyro= -484.1°/s as_mag=  -48.4µT[33m ← MAG?[0m
+  Offset 484: raw=-13107 as_accel= -1.600g as_gyro= -400.0°/s as_mag=  -40.0µT[33m ← MAG?[0m
+  Offset 486: raw=-15774 as_accel= -1.926g as_gyro= -481.4°/s as_mag=  -48.1µT[33m ← MAG?[0m
+  Offset 490: raw=-16004 as_accel= -1.954g as_gyro= -488.4°/s as_mag=  -48.8µT[33m ← MAG?[0m
+  Offset 496: raw= 15536 as_accel= +1.896g as_gyro= +474.1°/s as_mag=  +47.4µT[33m ← MAG?[0m
+  Offset 498: raw=  8192 as_accel= +1.000g[32m ← GRAVITY![0m as_gyro= +250.0°/s as_mag=  +25.0µT[33m ← MAG?[0m
+  Offset 504: raw= 19024 as_mag=  +58.1µT[33m ← MAG?[0m
+  Offset 506: raw=-26576 as_mag=  -81.1µT[33m ← MAG?[0m
+  Offset 508: raw=   134 as_accel= +0.016g as_gyro=   +4.1°/s
+[33m[1m
+╔══ STEP 3: Gravity Detection Test ══╗
+[0m[36mACTION: Place glasses FLAT on table
+Looking for consecutive floats with one showing ~1g...
+[0m
+Reading 10 samples.......... Done!
+
+[1mSearching for gravity vector (3 consecutive floats with magnitude ~1.0):
+[0m[33m[1m
+╔══ STEP 4: Motion Detection Test ══╗
+[0m[36mTaking baseline reading...
+[0m[36m
+ACTION: ROTATE the glasses now!
+Reading for 3 seconds...
+[0m
+[1mOffsets with significant changes (gyroscope candidates):
+[0m  Offset 456: Δ=  +1.249 (0.134 → -1.115)
+  Offset 464: Δ=  +0.677 (1.222 → 0.545)
+  Offset 480: Δ=  +3.750 (-37.200 → -33.450)
+  Offset 488: Δ=  +2.700 (-18.000 → -15.300)
+[33m[1m
+╔══ STEP 5: Full Packet Structure ══╗
+[0m
+[1mHeader (first 32 bytes):
+[0mOffset 000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+            
+
+[1mAround offset 456 (old IMU location):
+[0mOffset 456: E0 F3 43 BE 01 14 1B 41 0C 06 87 3F 98 2F 2F BE 
+            84 2B A0 BA EF 00 6F 3E 00 00 13 C2 9A 99 61 C2 
+            
+
+[1mEnd of packet (last 32 bytes):
+[0mOffset 480: 00 00 13 C2 9A 99 61 C2 00 00 8A C1 00 00 00 00 
+            B0 3C 00 20 00 00 00 00 90 FC 08 AD 87 00 00 00 
+            
+
+[1mASCII strings in packet:
+[0m[36m[1m
+╔════════════════════════════════════════════════════════════╗
+║  ANALYSIS COMPLETE                                         ║
+║  Review results above to find real IMU data location      ║
+╚════════════════════════════════════════════════════════════╝
+[0m

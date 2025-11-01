@@ -1,0 +1,55 @@
+[36m[1m
+╔════════════════════════════════════════════════════════════╗
+║     ROKID MAX2 SENSOR INITIALIZATION TEST                 ║
+║     Testing if sensors need activation commands           ║
+╚════════════════════════════════════════════════════════════╝
+[0m
+[32m✓ USB file descriptor: 7
+[0m[36m[1m
+╔══ Baseline: Reading Without Initialization ══╗
+[0mReading telemetry without any initialization...
+[32m✓ Telemetry received
+[0mChecking for gravity:
+    Offset  78:  +1.000g[32m ← GRAVITY FOUND!
+[0m[32m
+✓ Gravity found WITHOUT initialization!
+[0m  This means sensors are already active
+[36m[1m
+╔══ Testing Initialization Commands ══╗
+[0m
+[1mTest 1: Enable sensors (0x10, value=1)
+[0m  Sending command...
+[32m  ✓ Command sent successfully
+[0m  Reading telemetry...
+[32m  ✓ Telemetry received
+[0m  Checking for gravity:
+    Offset  78:  +1.000g[32m ← GRAVITY FOUND!
+[0m[32m[1m
+  ★ SUCCESS! This initialization worked!
+[0m
+  First 32 bytes of packet:
+  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+  
+[36m[1m
+╔══ Continuous Reading Test ══╗
+[0mReading 10 consecutive packets to see if data changes...
+
+Packet  1:     Offset  78:  +1.000g[32m ← GRAVITY FOUND!
+[0mPacket  2:     Offset  78:  +1.000g[32m ← GRAVITY FOUND!
+[0mPacket  3:     Offset  78:  +1.000g[32m ← GRAVITY FOUND!
+[0mPacket  4:     Offset  78:  +1.000g[32m ← GRAVITY FOUND!
+[0mPacket  5:     Offset  78:  +1.000g[32m ← GRAVITY FOUND!
+[0mPacket  6:     Offset  78:  +1.000g[32m ← GRAVITY FOUND!
+[0mPacket  7:     Offset  78:  +1.000g[32m ← GRAVITY FOUND!
+[0mPacket  8:     Offset  78:  +1.000g[32m ← GRAVITY FOUND!
+[0mPacket  9:     Offset  78:  +1.000g[32m ← GRAVITY FOUND!
+[0mPacket 10:     Offset  78:  +1.000g[32m ← GRAVITY FOUND!
+[0m
+Gravity found in 10/10 packets
+[32m✓ Sensor data is available!
+[0m[36m[1m
+╔════════════════════════════════════════════════════════════╗
+║  TEST COMPLETE                                             ║
+╚════════════════════════════════════════════════════════════╝
+[0m

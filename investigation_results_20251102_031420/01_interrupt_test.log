@@ -1,0 +1,119 @@
+[36m[1m
+╔════════════════════════════════════════════════════════════╗
+║     ROKID MAX2 INTERRUPT ENDPOINT TEST                    ║
+║     Testing ar-drivers-rs method (400Hz interrupts)       ║
+╚════════════════════════════════════════════════════════════╝
+[0m
+[32m✓ USB file descriptor: 7
+[0m[36m[1m
+╔══ Testing All Telemetry Commands ══╗
+[0m[32m
+✓ Cmd 0x01 returned 512 bytes
+[0mScanning for gravity (int16):
+  Offset  78: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  82: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  86: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  90: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  94: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  98: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 102: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 106: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 110: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 114: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 346: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 402: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 450: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 454: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 498: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m[32m
+✓ Cmd 0x02 returned 512 bytes
+[0mScanning for gravity (int16):
+  Offset  78: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  82: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  86: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  90: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  94: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  98: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 102: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 106: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 110: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 114: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 346: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 368: raw=  8654 →  +1.056g[32m ← GRAVITY!
+[0m  Offset 402: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 450: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 454: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 498: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m[32m
+✓ Cmd 0x04 returned 512 bytes
+[0mScanning for gravity (int16):
+  Offset  78: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  82: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  86: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  90: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  94: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  98: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 102: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 106: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 110: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 114: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 346: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 402: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 450: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 454: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 498: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m[32m
+✓ Cmd 0x05 returned 512 bytes
+[0mScanning for gravity (int16):
+  Offset  78: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  82: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  86: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  90: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  94: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset  98: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 102: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 106: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 110: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 114: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 346: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 402: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 450: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 454: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m  Offset 498: raw=  8192 →  +1.000g[32m ← GRAVITY!
+[0m
+Claiming Interface 0...
+[32m✓ Interface 0 claimed
+[0m[36m[1m
+╔══ Testing Interrupt Endpoint 0x82 (Size: 64) ══╗
+[0mAttempting interrupt read...
+[33mFailed to read from endpoint 0x82: -1
+[0m[36m[1m
+╔══ Testing Interrupt Endpoint 0x82 (Size: 128) ══╗
+[0mAttempting interrupt read...
+[33mFailed to read from endpoint 0x82: -1
+[0m[36m[1m
+╔══ Testing Interrupt Endpoint 0x81 (Size: 64) ══╗
+[0mAttempting interrupt read...
+[33mFailed to read from endpoint 0x81: -1
+[0m[36m[1m
+╔══ Testing Interrupt Endpoint 0x83 (Size: 64) ══╗
+[0mAttempting interrupt read...
+[33mFailed to read from endpoint 0x83: -1
+[0m[36m[1m
+╔══ Testing Interrupt Endpoint 0x84 (Size: 64) ══╗
+[0mAttempting interrupt read...
+[33mFailed to read from endpoint 0x84: -1
+[0m[36m[1m
+╔══ Testing Bulk Endpoint 0x02 (Size: 64) ══╗
+[0mAttempting bulk read...
+[33mFailed to read from endpoint 0x02: -1
+[0m[36m[1m
+╔══ Testing Bulk Endpoint 0x03 (Size: 64) ══╗
+[0mAttempting bulk read...
+[33mFailed to read from endpoint 0x03: -1
+[0m[36m[1m
+╔════════════════════════════════════════════════════════════╗
+║  TEST COMPLETE                                             ║
+║  Review results above for working endpoints               ║
+╚════════════════════════════════════════════════════════════╝
+[0m
