@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Rokid Max2 AR glasses hardware exploration project. Reverse engineers USB protocol to access IMU sensor data and build AR applications without proprietary drivers or Station 2 dependency. Runs in **Termux on Android**.
 
+**Why This Project Exists**: Official Rokid SDK provides high-level Android app development but lacks public documentation for low-level USB hardware access. This project fills that gap with direct USB/IMU control. See `ROKID_SDK_RESEARCH.md` for detailed comparison.
+
 ## High-Level Architecture
 
 ### Data Flow Pipeline
@@ -208,3 +210,27 @@ cameraRig (WASD movement)
 - **USB Access**: Requires `termux-usb` for device permissions
 - **WebXR**: HTTPS or localhost required for WebXR API
 - **Display**: Rokid Max2 - 90Hz, 1920x1080 per eye, 50° FOV
+
+## Official SDK vs This Project
+
+**Official Rokid Glass SDK** (https://github.com/Rokid/glass-docs):
+- High-level Android app development (Java/Kotlin)
+- Camera2.0 API for AR features
+- UI SDK for Glass-specific design
+- Requires Rokid OS environment
+- **Limitation**: No public low-level hardware API
+
+**This Project**:
+- Direct USB hardware control (libusb-1.0)
+- Raw IMU sensor access
+- Platform-independent (Termux/Linux)
+- Station 2 independence
+- Reverse-engineered 512-byte telemetry protocol
+
+**Recommendation**: Use official SDK for high-level Android apps, this project for hardware control and cross-platform development. See `ROKID_SDK_RESEARCH.md` for hybrid integration strategies.
+
+## Additional Documentation
+
+- `ROKID_SDK_RESEARCH.md`: Official SDK research and comparison
+- `README.md`: Project setup and getting started
+- `rokidmaxwmdapi/*.c`: Individual C program documentation
