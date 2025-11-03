@@ -18,7 +18,7 @@ Based on comprehensive analysis and comparison with official Rokid resources and
 **File:** `LICENSE`
 
 **Why Important:**
-- Provides legal clarity for open source usage
+- Provides legal clarity for usage and distribution
 - Includes reverse engineering disclosure for compliance
 - Protects contributors and users
 - Enables commercial and personal use with attribution

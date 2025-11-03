@@ -315,7 +315,7 @@ python3 imu_api_server.py
 | **HIGH** | Add COMPARISON.md referencing ar-drivers-rs | Credit community work; validate protocol findings |
 | **HIGH** | Create CONTRIBUTING.md with protocol safety rules | Enable community contributions safely |
 | **MEDIUM** | Document VoidComputing blog findings | Preserve reverse engineering knowledge |
-| **MEDIUM** | Add LICENSE file (currently missing) | Legal clarity for open source usage |
+| **MEDIUM** | Add LICENSE file (currently missing) | Legal clarity for usage and distribution |
 | **LOW** | Create Discord/Forum for Rokid Max hackers | Build community around unofficial development |
 
 ---
